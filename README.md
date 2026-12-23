@@ -2,6 +2,8 @@
 
 Tavis Rudd · December 2026
 
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25556017-blue.svg)](https://doi.org/10.5281/zenodo.25556017) · Originally published 2026-12-23 ([10.5281/zenodo.25556018](https://doi.org/10.5281/zenodo.25556018))
+
 [TeX source](main.tex) · [Verification](verification/README.md) · [Build](#building-the-paper)
 
 ## Overview
