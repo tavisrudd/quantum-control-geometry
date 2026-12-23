@@ -1,0 +1,673 @@
+{
+  "dimension_n": 3,
+  "filtration": [
+    {
+      "cost_regime": "O(1) (r_* = 1)",
+      "depth": 1,
+      "herm_dim": 2,
+      "new_basis_words": [
+        "A",
+        "B"
+      ],
+      "new_dim": 2,
+      "parity_verified": true,
+      "skew_dim": 0,
+      "total_dim": 2
+    },
+    {
+      "depth": 2,
+      "herm_dim": 2,
+      "new_basis_words": [
+        "[B, A]"
+      ],
+      "new_dim": 1,
+      "parity_verified": true,
+      "skew_dim": 1,
+      "total_dim": 3
+    },
+    {
+      "cost_regime": "Theta(q^(-2/3)) (r_* = 3)",
+      "depth": 3,
+      "herm_dim": 4,
+      "new_basis_words": [
+        "[A, [B, A]]",
+        "[B, [B, A]]"
+      ],
+      "new_dim": 2,
+      "parity_verified": true,
+      "skew_dim": 1,
+      "total_dim": 5
+    },
+    {
+      "depth": 4,
+      "herm_dim": 4,
+      "new_basis_words": [
+        "[A, [A, [B, A]]]",
+        "[B, [A, [B, A]]]",
+        "[B, [B, [B, A]]]"
+      ],
+      "new_dim": 3,
+      "parity_verified": true,
+      "skew_dim": 4,
+      "total_dim": 8
+    },
+    {
+      "cost_regime": "Theta(q^(-4/5)) (r_* = 5)",
+      "depth": 5,
+      "herm_dim": 6,
+      "new_basis_words": [
+        "[A, [A, [A, [B, A]]]]",
+        "[A, [B, [A, [B, A]]]]"
+      ],
+      "new_dim": 2,
+      "parity_verified": true,
+      "skew_dim": 4,
+      "total_dim": 10
+    },
+    {
+      "depth": 6,
+      "herm_dim": 6,
+      "new_basis_words": [
+        "[A, [A, [A, [A, [B, A]]]]]",
+        "[B, [A, [A, [A, [B, A]]]]]"
+      ],
+      "new_dim": 2,
+      "parity_verified": true,
+      "skew_dim": 6,
+      "total_dim": 12
+    },
+    {
+      "cost_regime": "Theta(q^(-6/7)) (r_* = 7)",
+      "depth": 7,
+      "herm_dim": 8,
+      "new_basis_words": [
+        "[B, [A, [A, [A, [A, [B, A]]]]]]",
+        "[A, [B, [A, [A, [A, [B, A]]]]]]"
+      ],
+      "new_dim": 2,
+      "parity_verified": true,
+      "skew_dim": 6,
+      "total_dim": 14
+    },
+    {
+      "depth": 8,
+      "herm_dim": 8,
+      "new_basis_words": [
+        "[A, [B, [A, [A, [A, [A, [B, A]]]]]]]",
+        "[B, [B, [A, [A, [A, [A, [B, A]]]]]]]"
+      ],
+      "new_dim": 2,
+      "parity_verified": true,
+      "skew_dim": 8,
+      "total_dim": 16
+    }
+  ],
+  "generators": {
+    "A": [
+      [
+        [
+          -4,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          -1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          5,
+          0
+        ]
+      ]
+    ],
+    "B": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          0,
+          -1
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      [
+        [
+          1,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    ]
+  },
+  "hermitian_basis_witnesses": [
+    {
+      "depth": 1,
+      "matrix": [
+        [
+          [
+            -4,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            -1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            5,
+            0
+          ]
+        ]
+      ],
+      "word": "A"
+    },
+    {
+      "depth": 1,
+      "matrix": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            -1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            1,
+            0
+          ]
+        ],
+        [
+          [
+            1,
+            0
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "word": "B"
+    },
+    {
+      "depth": 3,
+      "matrix": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            -9
+          ],
+          [
+            -81,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            9
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            -36,
+            0
+          ]
+        ],
+        [
+          [
+            -81,
+            0
+          ],
+          [
+            -36,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "word": "[A, [B, A]]"
+    },
+    {
+      "depth": 3,
+      "matrix": [
+        [
+          [
+            -24,
+            0
+          ],
+          [
+            -15,
+            0
+          ],
+          [
+            0,
+            3
+          ]
+        ],
+        [
+          [
+            -15,
+            0
+          ],
+          [
+            -6,
+            0
+          ],
+          [
+            0,
+            -12
+          ]
+        ],
+        [
+          [
+            0,
+            -3
+          ],
+          [
+            0,
+            12
+          ],
+          [
+            30,
+            0
+          ]
+        ]
+      ],
+      "word": "[B, [B, A]]"
+    },
+    {
+      "depth": 5,
+      "matrix": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            -81
+          ],
+          [
+            -6561,
+            0
+          ]
+        ],
+        [
+          [
+            0,
+            81
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            -1296,
+            0
+          ]
+        ],
+        [
+          [
+            -6561,
+            0
+          ],
+          [
+            -1296,
+            0
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "word": "[A, [A, [A, [B, A]]]]"
+    },
+    {
+      "depth": 5,
+      "matrix": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            -135,
+            0
+          ],
+          [
+            0,
+            243
+          ]
+        ],
+        [
+          [
+            -135,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            -432
+          ]
+        ],
+        [
+          [
+            0,
+            -243
+          ],
+          [
+            0,
+            432
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "word": "[A, [B, [A, [B, A]]]]"
+    },
+    {
+      "depth": 7,
+      "matrix": [
+        [
+          [
+            -118584,
+            0
+          ],
+          [
+            -66825,
+            0
+          ],
+          [
+            0,
+            7533
+          ]
+        ],
+        [
+          [
+            -66825,
+            0
+          ],
+          [
+            -15066,
+            0
+          ],
+          [
+            0,
+            -59292
+          ]
+        ],
+        [
+          [
+            0,
+            -7533
+          ],
+          [
+            0,
+            59292
+          ],
+          [
+            133650,
+            0
+          ]
+        ]
+      ],
+      "word": "[B, [A, [A, [A, [A, [B, A]]]]]]"
+    },
+    {
+      "depth": 7,
+      "matrix": [
+        [
+          [
+            0,
+            0
+          ],
+          [
+            -15795,
+            0
+          ],
+          [
+            0,
+            10935
+          ]
+        ],
+        [
+          [
+            -15795,
+            0
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            0,
+            -38880
+          ]
+        ],
+        [
+          [
+            0,
+            -10935
+          ],
+          [
+            0,
+            38880
+          ],
+          [
+            0,
+            0
+          ]
+        ]
+      ],
+      "word": "[A, [B, [A, [A, [A, [B, A]]]]]]"
+    }
+  ],
+  "independent_mod_p_crosscheck": {
+    "1000003": {
+      "herm_rank": 8,
+      "pk1_rank": 7,
+      "skew_rank": 8,
+      "total_rank": 16
+    },
+    "1000033": {
+      "herm_rank": 8,
+      "pk1_rank": 7,
+      "skew_rank": 8,
+      "total_rank": 16
+    }
+  },
+  "k1_orbit_span": {
+    "ad_D_growth": [
+      {
+        "cumulative_dim": 2,
+        "order_k": 0
+      },
+      {
+        "cumulative_dim": 4,
+        "order_k": 1
+      },
+      {
+        "cumulative_dim": 5,
+        "order_k": 2
+      },
+      {
+        "cumulative_dim": 6,
+        "order_k": 3
+      },
+      {
+        "cumulative_dim": 7,
+        "order_k": 4
+      },
+      {
+        "cumulative_dim": 7,
+        "order_k": 5
+      }
+    ],
+    "dim_pk1": 7,
+    "iD_bracket_depth": 7,
+    "orthogonal_complement_iD": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          -3,
+          0
+        ],
+        [
+          0,
+          9
+        ]
+      ],
+      [
+        [
+          -3,
+          0
+        ],
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          6
+        ]
+      ],
+      [
+        [
+          0,
+          -9
+        ],
+        [
+          0,
+          -6
+        ],
+        [
+          0,
+          0
+        ]
+      ]
+    ]
+  },
+  "lie_algebra": "sl(3, C) (real dimension 16 = 8 Herm_0 + 8 su(3))",
+  "schema_version": 1,
+  "step_hermitian": 7,
+  "step_total": 8
+}

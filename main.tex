@@ -1,0 +1,992 @@
+\pdftrailerid{}
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\hypersetup{pdfsubject={Sub-Riemannian control geometry of quantum monotone metrics},
+pdfkeywords={quantum information geometry, sub-Riemannian geometry, Petz monotone metrics, geometric control theory, positive definite matrices, holonomy tomography}}
+\setlength{\emergencystretch}{2em}
+\numberwithin{equation}{section}
+\AddToHook{env/thebibliography/begin}{\small}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\input{reader-annotations}
+\title{Sub-Riemannian Control Geometry of Quantum Monotone Metrics: Curvature-Scale Cost Spectra and Holonomy Tomography}
+\author{Tavis Rudd}
+\date{December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+On the manifold $\mathcal{S}_n$ of faithful $n\times n$ density matrices
+equipped with a power-family Petz monotone metric $f_q$ ($0<q\le 1$),
+expectation-gradient flows of a Hermitian score subspace $P$ lift to
+right-invariant matrix congruences on $\mathrm{SL}(n,\mathbb{C})/\mathrm{SU}(n)$,
+where the exponent $q$ acts as the curvature scale flattening the symmetric
+space to its Euclidean tangent space (Bogoliubov--Kubo--Mori, $q=0$). We prove
+that for any bracket-generating score space $P$, the optimal unrestricted
+$L^1$-Frobenius control cost from $I/n$ to a target $\rho_*\neq I/n$ with
+traceless log-state $L_*$ of odd Lie-bracket depth $r_*$ satisfies
+$\ell_q(\rho_*)=\frac{2}{q}\inf_{k\in\mathrm{SU}(n)}d_P(I,e^{qL_*/2}k)\asymp q^{-(1-1/r_*)}$
+as $q\downarrow 0$, and extends to
+any faithful initial state $b$, with $r_*$ the depth of $L_*-L(b)$, whenever
+$r_*\ge s_{\mathrm{Herm}}/3$. An exact rational certificate on three levels
+exhibits four control-cost regimes ($\Theta(1)$, $q^{-2/3}$, $q^{-4/5}$,
+$q^{-6/7}$) at odd depths $1,3,5,7$ (step $8$). Under a compact log-norm bound
+$\|L(t)\|_F\le R$, every target with $L_*\notin P$ costs $\Omega(q^{-2})$, and for large $R$ this rate
+is attained on the $K_1$-orbit span $P_{K_1}$ up to an $O(q^2)$ endpoint error
+(with no error if $P_{K_1}=\mathrm{Herm}_0(n)$), whereas for two observables an exact
+drift one-form obstructs the phase commutator $i[B,A]$, and every target with a
+component along it costs $\Omega(q^{-4})$. Finally, for noisy qutrit holonomy tomography of any Petz metric, we establish
+optimal loop angles, a universal cubic anchor bias, relative errors that
+saturate at large $r$ for power metrics, and a compact-versus-unrestricted
+sample-complexity dichotomy ($\Theta(q^{-4}R^{-6})$ under Gaussian noise versus
+$O(1)$).
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+Let $\mathcal{S}_n=\{\rho\in\mathbb{C}^{n\times n}:\rho=\rho^*\succ 0,\ \operatorname{Tr}\rho=1\}$
+be the open manifold of faithful $n\times n$ density matrices, and let
+$\mathrm{Herm}_0(n)=\{A\in\mathbb{C}^{n\times n}:A=A^*,\ \operatorname{Tr}A=0\}$
+be the space of traceless Hermitian observables. By Petz's
+classification~\cite{Petz96} and the Kubo--Ando operator-mean
+correspondence~\cite{KA80}, normalized symmetric monotone Riemannian metrics
+$g_f$ on $\mathcal{S}_n$ are parametrized by operator monotone functions
+$f:(0,\infty)\to(0,\infty)$ satisfying $f(1)=1$ and $tf(1/t)=f(t)$.
+Explicitly, in an eigenbasis of $\rho$ with eigenvalues $\lambda_i$,
+$g_f(X,Y)=\sum_{i,j}\overline{X_{ij}}\,Y_{ij}/(\lambda_jf(\lambda_i/\lambda_j))$. Each
+observable $A\in\mathrm{Herm}_0(n)$ defines an expectation-gradient vector
+field $F_A$ on $\mathcal{S}_n$ via $g_f(F_A(\rho),X)=\operatorname{Tr}(AX)$
+for all $X\in T_\rho\mathcal{S}_n$. A real subspace
+$P\subset\mathrm{Herm}_0(n)$ of such observables is called a \emph{score
+subspace}, since they play the role of the sufficient statistics of an
+exponential family.
+
+Within this class, the \emph{power family} introduced by Ciaglia and
+Di~Nocera~\cite{CDN22},
+\begin{equation}\label{eq:power-metric}
+ f_q(t) = \frac{q(t-1)}{t^q-1}\cdot\frac{t^q+1}{2}
+ \qquad (0<q\le 1),
+\end{equation}
+interpolates continuously between the Bogoliubov--Kubo--Mori (BKM) metric
+$f_0(t)=\lim_{q\downarrow 0}f_q(t)=(t-1)/\log t$ and the symmetric logarithmic
+derivative (SLD) metric $f_1(t)=(t+1)/2$, passing through the Wigner--Yanase
+metric at $q=1/2$. As established in the companion paper~\cite{Rudd26a}
+(building on~\cite{AN00,NF26,CDN22}), the power family passes from
+integrability to controllability: under BKM ($q=0$), the
+expectation-gradient distribution $F_P=\{F_A:A\in P\}$ of any subspace
+$P\subset\mathrm{Herm}_0(n)$ is Frobenius-integrable and confines all
+trajectories to a flat $(\dim P)$-dimensional exponential family (a \emph{BKM leaf}; targets outside the leaf
+through the initial state are called \emph{off-leaf}), whereas for
+every $0<q\le 1$ and $n\ge 3$, two generic observables $A,B\in\mathrm{Herm}_0(n)$
+control the entire $(n^2-1)$-dimensional state space $\mathcal{S}_n$. (For $n=2$
+two observables generate only a copy of $\mathfrak{sl}(2,\mathbb{R})$.)
+
+This paper develops the quantitative sub-Riemannian control geometry and noisy
+inverse holonomy theory of that transition. Throughout, signed expectation-gradient
+flows $\dot\rho = F_{A(t)}(\rho)$ with $A(t)\in P$ are studied as mathematical
+controls on $\mathcal{S}_n$; they are reversible gradient evolutions rather
+than automatically physical completely positive trace-preserving (CPTP)
+channels.
+
+\subsection*{Curvature-scale flattening and the five-regime phase diagram}
+
+The unifying geometric mechanism is that the power transformation
+$\rho\mapsto[\rho^q]$ identifies $\mathcal{S}_n$ with the noncompact symmetric
+space $\mathbb{P}_n=\mathrm{SL}(n,\mathbb{C})/\mathrm{SU}(n)$ of unit-determinant
+positive-definite matrices~\cite{Bhatia07} and lifts $\dot\rho=F_{A(t)}(\rho)$
+to the right-invariant matrix congruence system
+\begin{equation}\label{eq:congruence-lift}
+ \dot g = \frac{q}{2}A(t)\,g,
+ \qquad g(0)=I\in\mathrm{SL}(n,\mathbb{C}),
+ \qquad [\rho(t)^q]=[g(t)\,\rho(0)^q\,g(t)^*].
+\end{equation}
+In traceless logarithmic coordinates
+$L=\log\rho-\frac{\operatorname{Tr}\log\rho}{n}I\in\mathrm{Herm}_0(n)$, the
+same evolution takes the double-bracket expansion~\cite{Rudd26a}
+\begin{equation}\label{eq:log-evolution}
+ \dot L = \psi(q\,\operatorname{ad}_L)A(t)
+ = A(t) + \frac{q^2}{12}[L,[L,A(t)]] + O(q^4),
+ \qquad \psi(z)=\frac{z}{2}\coth\frac{z}{2}.
+\end{equation}
+From the perspective of symmetric-space geometry, $q\in(0,1]$ is the
+\emph{curvature scale} of $\mathbb{P}_n$: rescaling $L\mapsto qL$ multiplies
+sectional curvatures by $q^2$, so sending $q\downarrow 0$ flattens
+$\mathbb{P}_n$ to its Euclidean tangent space $\mathrm{Herm}_0(n)$, where BKM
+lives as the translation law $\dot L=A(t)$. At the same time, the leading
+non-Euclidean term $\frac{q^2}{12}[L,[L,A(t)]]$ is a double-bracket flow of
+Brockett--Wegner type~\cite{Brockett91,Gluza24}.
+
+\begin{table}[t]
+\centering
+\caption{Five regimes of the $q\downarrow 0$ (BKM) limit for a bracket-generating score space $P\subset\mathrm{Herm}_0(n)$ ($n\ge 3$). Expectation inference stays uniformly bounded, unrestricted steering splits into a fractional hierarchy indexed by odd Lie-bracket depth $r_*=2k+1$, steering in a sufficiently large compact region costs order $q^{-2}$ on $P_{K_1}$ up to an $O(q^2)$ endpoint error but at least order $q^{-4}$ along $i[B,A]$ when $\dim P=2$, and metric discrimination exhibits a matching compact-versus-unrestricted dichotomy.}
+\label{tab:five-regimes}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Task as $q\downarrow 0$ & Optimal scaling & Governing mechanism \\
+\midrule
+Expectation inference ($u_*\in\operatorname{int}\mathcal{C}_P$) & $O(1)$ score norm~\cite{Rudd26a} & Operator monotonicity of $\log$ \\
+Unrestricted steering ($r_*=2k+1$) & $\Theta(q^{-2k/(2k+1)})$ (Thm.~\ref{thm:bracket-depth-hierarchy}) & Ball--Box on $\mathrm{SL}(n,\mathbb{C})/\mathrm{SU}(n)$ \\
+Compact steering in $P_{K_1}$ ($\|L\|_F\le R$) & $\Theta(q^{-2})$, error $O(q^2)$ (Thm.~\ref{thm:compact-collapse}) & $K_1$-orbit left-rotations \\
+Compact steering to $i[B,A]$ ($\dim P=2$) & $\Omega(q^{-4})$ (Thm.~\ref{thm:fourth-power}) & Exact drift $1$-form on $L+P$ \\
+Discriminating $f_q$ vs.\ $f_0$ (qutrit loops) & $\Theta(q^{-4}R^{-6})$ vs.\ $O(1)$ (Prop.~\ref{prop:holonomy-sample-complexity}) & Cubic $r^3$ holonomy curvature \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:five-regimes} summarizes the resulting phase diagram. In the
+companion paper~\cite{Rudd26a}, matching any interior expectation vector $u_*$
+in the quantum convex support $\mathcal{C}_P=\{(\operatorname{Tr}(A_j\rho)):\rho\succeq 0,\operatorname{Tr}\rho=1\}$
+at Euclidean margin $\delta>0$ from the boundary requires score magnitude at
+most $(\log n+\log\kappa(b))/\delta$ (where $b$ is the initial state and
+$\kappa(b)=\lambda_{\max}(b)/\lambda_{\min}(b)$),
+uniformly across $q\in(0,1]$, while steering outside the BKM leaf was shown to
+require $L^1$-Frobenius cost at least $\Omega(q^{-2/3})$ (or $\Omega(q^{-2})$
+on compact sets). Here we determine the order of growth, with constants that depend on the target:
+\begin{enumerate}
+\item \emph{Bracket-depth hierarchy (Section~\ref{sec:hierarchy}):}
+      Theorem~\ref{thm:bracket-depth-hierarchy} proves that unrestricted
+      steering from $I/n$ to a target of odd Lie-bracket depth $r_*=2k+1$ has
+      cost $\ell_q(\rho_*)\asymp q^{-2k/(2k+1)}$, and
+      Proposition~\ref{prop:general-initial-state} extends this law to every
+      faithful initial state $b\in\mathcal{S}_n$ whenever $r_*\ge s_{\mathrm{Herm}}/3$,
+      where $s_{\mathrm{Herm}}$ is the Hermitian step of the bracket filtration.
+\item \emph{Certified four-regime qutrit witness (Section~\ref{sec:qutrit}):}
+      Theorem~\ref{thm:qutrit-four-regimes} exhibits an explicit pair of
+      qutrit observables with step $s=8$, Hermitian step $s_{\mathrm{Herm}}=7$,
+      and cumulative Hermitian dimensions $(2,4,6,8)$ at odd depths $(1,3,5,7)$,
+      realizing four distinct scaling regimes ($\Theta(1)$, $q^{-2/3}$,
+      $q^{-4/5}$, $q^{-6/7}$) for every faithful initial state when $r_*\ge 3$.
+\item \emph{Compact-region collapse and exact $O(q^2)$ obstruction
+      (Section~\ref{sec:compact}):} Restricting trajectories to $\|L(t)\|_F\le R$
+      replaces the fractional hierarchy by an $\Omega(q^{-2})$ bound outside $P$,
+      attained for sufficiently large $R$ up to an $O(q^2)$ endpoint error on the
+      $K_1$-orbit span $P_{K_1}=\operatorname{span}\{UAU^*:U\in K_1, A\in P\}$,
+      where $K_1$ is the group generated by $\exp([P,P])$, and with no error if
+      $P_{K_1}=\mathrm{Herm}_0(n)$ (Theorem~\ref{thm:compact-collapse}). When $\dim P=2$ with $D=[B,A]\neq 0$,
+      however, $H_0=iD\perp P_{K_1}$ retains an integrability residue: the
+      $O(q^2)$ drift $1$-form $\operatorname{Tr}(iD\cdot\operatorname{ad}_L^2 X)$
+      is exact on every affine $P$-plane (Theorem~\ref{thm:iD-obstruction}), so
+      every target with $\operatorname{Tr}(H_0L_*)\neq 0$ costs $\Omega(q^{-4})$
+      (Theorem~\ref{thm:fourth-power}).
+\item \emph{Quantitative noisy holonomy tomography (Section~\ref{sec:tomography}):}
+      For arbitrary symmetric Petz metrics $f$ on the real qutrit block slice,
+      Propositions~\ref{prop:holonomy-optimal-anchor}--\ref{prop:holonomy-sample-complexity}
+      establish optimal loop angles ($\varphi\in\{0,\pi\}$), a universal metric-independent
+      cubic anchor bias $|b(r_0)-r_0|\le\frac{r_0^3}{6}\cosh(r_0)$, pointwise
+      relative-error bounds (which saturate as $r\to\infty$ for all power
+      metrics $f_q$), and a compact-versus-unrestricted sample-complexity
+      dichotomy ($\Theta(\sigma^2 q^{-4}R^{-6}\log(1/\alpha))$ versus $O(1)$).
+\end{enumerate}
+
+\subsection*{Related literature}
+
+Lie-algebraic controllability on Lie groups originates with Jurdjevic and
+Sussmann~\cite{JS72} and is standard in unitary quantum control~\cite{DAlessandro08},
+where Cartan decompositions of the group give time-optimal controls~\cite{KBG01}.
+Our sub-Riemannian estimates rely on the classical Ball--Box theorem for
+equiregular bracket-generating distributions~\cite{NSW85,Bellaiche96,Montgomery02,ABB19},
+applied here to the noncompact congruence quotient
+$\mathrm{SL}(n,\mathbb{C})/\mathrm{SU}(n)$~\cite{Bhatia07}. On the quantum
+information-geometry side, Petz~\cite{Petz96} and Kubo--Ando~\cite{KA80}
+classify monotone metrics, Ciaglia and Di~Nocera~\cite{CDN22} introduce the
+power-family congruence action, Nagaoka and Fujiwara~\cite{NF26} study
+autoparallelity of quantum exponential families, and~\cite{Rudd26a} establishes
+the universal integrability trichotomy, two-observable controllability,
+$\Omega(q^{-2/3})$ lower bound, and exact noiseless qutrit holonomy. Double-bracket
+flows on Hermitian matrices go back to Brockett~\cite{Brockett91} and have
+recently been developed into quantum algorithms for diagonalization and
+state preparation~\cite{Gluza24}. To our knowledge, neither the sub-Riemannian
+bracket-depth control-cost hierarchy for Petz power metrics nor the noisy
+stability and sample-complexity analysis of holonomy tomography has appeared
+previously in the literature.
+
+\section{Sub-Riemannian Bracket-Depth Control-Cost Hierarchy}\label{sec:hierarchy}
+
+Let $P\subset\mathrm{Herm}_0(n)$ be a real subspace that is bracket-generating
+in $\mathfrak{sl}(n,\mathbb{C})$, meaning $\operatorname{Lie}_{\mathbb{R}}(P)=\mathfrak{sl}(n,\mathbb{C})$.
+Define the Lie-bracket filtration
+\begin{equation}\label{eq:filtration}
+ \mathfrak{g}_1 = P,
+ \qquad
+ \mathfrak{g}_{r+1} = \mathfrak{g}_r + [P,\mathfrak{g}_r] \quad (r\ge 1),
+\end{equation}
+and let $s=\min\{r\ge 1:\mathfrak{g}_r=\mathfrak{sl}(n,\mathbb{C})\}$ be its
+step. Let $\theta:\mathfrak{sl}(n,\mathbb{C})\to\mathfrak{sl}(n,\mathbb{C})$
+be the Cartan involution $\theta(X)=-X^*$. Its $+1$-eigenspace is
+$\mathfrak{su}(n)$ and its $-1$-eigenspace is $\mathrm{Herm}_0(n)$. Because
+$\theta$ is a real Lie-algebra automorphism and $\theta(P)=-P$, induction on
+$r$ shows that every odd-length iterated bracket of elements of $P$ lies in
+$\mathrm{Herm}_0(n)$ and every even-length bracket lies in $\mathfrak{su}(n)$.
+Consequently, every filtration layer splits as a $\theta$-invariant direct sum
+\begin{equation}\label{eq:cartan-split}
+ \mathfrak{g}_r = (\mathfrak{g}_r\cap\mathrm{Herm}_0(n))
+ \oplus (\mathfrak{g}_r\cap\mathfrak{su}(n)),
+\end{equation}
+and $\mathfrak{g}_r\cap\mathrm{Herm}_0(n)$ increases only at odd depths
+$r=1,3,5,\dots$.
+
+For any state $\rho\in\mathcal{S}_n$, write its traceless logarithm as
+$L(\rho)=\log\rho-\frac{\operatorname{Tr}\log\rho}{n}I\in\mathrm{Herm}_0(n)$,
+so that $\rho=e^{L(\rho)}/\operatorname{Tr}(e^{L(\rho)})$. Given $b,\rho_*\in\mathcal{S}_n$
+and $0<q\le 1$, define the optimal unrestricted $L^1$-Frobenius control cost
+\begin{equation}\label{eq:control-cost}
+ \ell_q(b\to\rho_*) := \inf\left\{
+  \int_0^\tau \|A(t)\|_F\,dt :
+  \dot\rho = F_{A(t)}(\rho),\ A(t)\in P,\ \rho(0)=b,\ \rho(\tau)=\rho_*
+ \right\},
+\end{equation}
+where the infimum runs over all $\tau>0$ and measurable bounded controls
+$A:[0,\tau]\to P$. When $b=I/n$, we write $\ell_q(\rho_*):=\ell_q(I/n\to\rho_*)$.
+
+Equip $\mathrm{SL}(n,\mathbb{C})$ with the right-invariant horizontal
+distribution $\Delta_g = P\cdot g = \{Ag:A\in P\}$ and the right-invariant
+sub-Riemannian norm $\|Ag\|_{\Delta_g}=\|A\|_F$, and let $d_P$ be the induced
+Carnot--Carath\'eodory distance, the infimum of the lengths of curves tangent
+to $\Delta$. Because $\Delta$ is right-invariant on a Lie
+group, the growth vector $(\dim\mathfrak{g}_1,\dots,\dim\mathfrak{g}_s)$ is
+constant on $\mathrm{SL}(n,\mathbb{C})$; thus $\Delta$ is equiregular and
+bracket-generating, and by the Chow--Rashevskii theorem~\cite{ABB19}, $d_P$ is
+finite, continuous, and induces the manifold topology of $\mathrm{SL}(n,\mathbb{C})$.
+
+\begin{theorem}[Sub-Riemannian bracket-depth control-cost hierarchy]\label{thm:bracket-depth-hierarchy}
+\uses{eq:congruence-lift,eq:filtration,eq:cartan-split,eq:control-cost}\ReaderCites{NSW85,Bellaiche96,ABB19,Rudd26a}
+Let $P\subset\mathrm{Herm}_0(n)$ satisfy $\operatorname{Lie}_{\mathbb{R}}(P)=\mathfrak{sl}(n,\mathbb{C})$.
+\begin{enumerate}
+\item For every $0<q\le 1$ and every $b,\rho_*\in\mathcal{S}_n$ with
+      $L_0=L(b)$ and $L_*=L(\rho_*)$,
+      \begin{equation}\label{eq:quotient-distance}
+       \ell_q(b\to\rho_*)
+       = \frac{2}{q}\inf_{k\in\mathrm{SU}(n)}
+         d_P\!\left(I,\, e^{qL_*/2}\,k\,e^{-qL_0/2}\right).
+      \end{equation}
+\item For every $\rho_*\in\mathcal{S}_n\setminus\{I/n\}$, the bracket depth
+      $r_*=\min\{r\ge 1:L_*\in\mathfrak{g}_r\}$ is odd, and there exist
+      constants $0<c(\rho_*)\le C(\rho_*)<\infty$ (depending on $P$ and
+      $\rho_*$, independent of $q$) such that for all sufficiently small $q>0$,
+      \begin{equation}\label{eq:cost-hierarchy}
+       c(\rho_*)\,q^{-(1-1/r_*)} \le \ell_q(\rho_*) \le C(\rho_*)\,q^{-(1-1/r_*)}.
+      \end{equation}
+\end{enumerate}
+\end{theorem}\ReaderInteractive{regimes}
+
+\begin{proof}
+\uses{eq:congruence-lift,eq:filtration,eq:cartan-split,eq:control-cost}
+\emph{Part 1.} Under the congruence lift~\eqref{eq:congruence-lift}, an
+admissible trajectory $\dot\rho=F_{A(t)}(\rho)$ with $\rho(0)=b$ corresponds to
+a horizontal curve $\dot g = \frac{q}{2}A(t)g$ starting at $g(0)=I$ via
+$[\rho(t)^q]=[g(t)b^q g(t)^*]=[g(t)e^{qL_0}g(t)^*]$. Since
+$A(t)\in\mathrm{Herm}_0(n)\subset\mathfrak{sl}(n,\mathbb{C})$, we have
+$\det g(t)\equiv 1$. Because $\det(e^{qL_0})=\det(e^{qL_*})=1$, the projective
+ray equality $[g(\tau)e^{qL_0}g(\tau)^*]=[e^{qL_*}]$ holds if and only if
+$g(\tau)e^{qL_0}g(\tau)^*=e^{qL_*}$, equivalently
+$(e^{-qL_*/2}g(\tau)e^{qL_0/2})(e^{-qL_*/2}g(\tau)e^{qL_0/2})^*=I$.
+By polar decomposition in $\mathrm{SL}(n,\mathbb{C})$, this holds if and only
+if $g(\tau)=e^{qL_*/2}k e^{-qL_0/2}$ for some $k\in\mathrm{SU}(n)$. The
+sub-Riemannian length of $g$ is
+$\int_0^\tau\|\frac{q}{2}A(t)\|_F\,dt=\frac{q}{2}\int_0^\tau\|A(t)\|_F\,dt$.
+Taking the infimum over controls and $k\in\mathrm{SU}(n)$ gives~\eqref{eq:quotient-distance}.
+
+\emph{Part 2: Upper bound.} Since $L_*\in\mathrm{Herm}_0(n)\setminus\{0\}$,
+\eqref{eq:cartan-split} forces $r_*$ to be odd. Setting $b=I/n$ ($L_0=0$) and
+taking $k=I\in\mathrm{SU}(n)$ in~\eqref{eq:quotient-distance} gives
+$\ell_q(\rho_*)\le\frac{2}{q}d_P(I,e^{qL_*/2})$. Choose a $\theta$-invariant
+complement $V_m$ to $\mathfrak{g}_{m-1}$ in $\mathfrak{g}_m$ ($\mathfrak{g}_0=\{0\}$)
+so that $\mathfrak{sl}(n,\mathbb{C})=\bigoplus_{m=1}^s V_m$ with $\theta(V_m)=V_m$,
+and pick a basis $\{e_j\}$ adapted to this splitting with weights
+$w_j=m$ for $e_j\in V_m$. Exponential
+coordinates of the first kind $\exp(\sum_j x_j e_j)$ in such an adapted basis are
+privileged at $I$ (the $j$-th coordinate has order exactly $w_j$),
+and the Ball--Box theorem~\cite{NSW85,Bellaiche96,ABB19} supplies $r_0>0$ and
+$C_1\ge 1$ such that for all $\varepsilon\in(0,r_0)$,
+\begin{equation}\label{eq:ball-box}
+ \mathrm{Box}(C_1^{-1}\varepsilon)
+ \subset B_{d_P}(I,\varepsilon)
+ \subset \mathrm{Box}(C_1\varepsilon),
+ \qquad
+ \mathrm{Box}(\delta)=\left\{\exp\!\Bigl(\sum_j x_j e_j\Bigr):|x_j|\le\delta^{w_j}\right\}.
+\end{equation}
+Because $L_*\in\mathfrak{g}_{r_*}$, every nonzero coordinate of
+$\frac{q}{2}L_*$ has weight $w_j\le r_*$ and magnitude $O(q)$. Choosing
+$\varepsilon=C_2 q^{1/r_*}$ with $C_2$ sufficiently large yields
+$(C_1^{-1}\varepsilon)^{w_j}\ge(C_1^{-1}\varepsilon)^{r_*}\ge|\frac{q}{2}(L_*)_j|$
+for all small $q>0$, so $e^{qL_*/2}\in\mathrm{Box}(C_1^{-1}\varepsilon)\subset B_{d_P}(I,\varepsilon)$,
+giving $d_P(I,e^{qL_*/2})\le C_2 q^{1/r_*}$ and
+$\ell_q(\rho_*)\le 2C_2 q^{-(1-1/r_*)}$.
+
+\emph{Part 2: Lower bound.} Because $\mathrm{SU}(n)$ is compact and
+$k\mapsto d_P(I,e^{qL_*/2}k)$ is continuous, the infimum
+in~\eqref{eq:quotient-distance} is attained at some $k_q\in\mathrm{SU}(n)$. Put
+$g_q:=e^{qL_*/2}k_q$ and $\varepsilon_q:=d_P(I,g_q)=\frac{q}{2}\ell_q(\rho_*)$.
+By the upper bound, $\varepsilon_q\le C_2 q^{1/r_*}\to 0$ as $q\downarrow 0$.
+Hence for all sufficiently small $q>0$ we have $g_q\in B_{d_P}(I,r_0)$, and the
+outer inclusion in~\eqref{eq:ball-box} gives $g_q=\exp(X_q)$ with
+$X_q=\sum_jx_je_j$ and $|x_j|\le(C_1\varepsilon_q)^{w_j}$. In particular $X_q\to 0$ inside the absolute
+convergence ball of the Baker--Campbell--Hausdorff (BCH) series.
+
+Decompose $X_q=\sum_{m=1}^s X_q^{(m)}$ with $X_q^{(m)}\in V_m$. The outer
+inclusion in~\eqref{eq:ball-box} gives $\|X_q^{(m)}\|_F\le C_4\varepsilon_q^m$
+for $1\le m\le s$. Because $\theta(Y)=-Y^*$ preserves every $V_m$, the adjoint
+$X_q^*=-\theta(X_q)=\sum_{m=1}^s (X_q^{(m)})^*$ obeys the same weighted bounds
+$\|(X_q^{(m)})^*\|_F=\|X_q^{(m)}\|_F\le C_4\varepsilon_q^m$. From
+$e^{qL_*}=g_q g_q^*=\exp(X_q)\exp(X_q^*)$ we obtain the absolutely convergent
+BCH expansion
+\begin{equation}\label{eq:bch-ggstar}
+ qL_* = \mathrm{BCH}(X_q,X_q^*)
+ = X_q + X_q^*
+   + \sum_{k\ge 2}\sum_{|\alpha|=k}
+     c_\alpha\,\operatorname{ad}_{Y_{\alpha_1}}\cdots\operatorname{ad}_{Y_{\alpha_{k-1}}}(Y_{\alpha_k}),
+\end{equation}
+where each $Y_{\alpha_j}\in\{X_q,X_q^*\}$. By the Jacobi identity and induction
+on $a,b$, the filtration satisfies $[\mathfrak{g}_a,\mathfrak{g}_b]\subset\mathfrak{g}_{a+b}$.
+Expanding each $Y_{\alpha_j}=\sum_{m_j=1}^s Y_{\alpha_j}^{(m_j)}$, an iterated
+commutator of components $Y_1^{(m_1)},\dots,Y_k^{(m_k)}$ lies in
+$\mathfrak{g}_{m_1+\dots+m_k}$, and hence can have nonzero projection under the
+quotient map $\pi:\mathfrak{sl}(n,\mathbb{C})\to\mathfrak{sl}(n,\mathbb{C})/\mathfrak{g}_{r_*-1}$
+only if $m_1+\dots+m_k\ge r_*$. Since every $m_j\ge 1$, once
+$\varepsilon_q\le 1$ each such term is at most
+$|c_\alpha|(2C_4)^k\varepsilon_q^{\max(r_*,k)}$, and there are at most $s^k$ index
+tuples $(m_1,\dots,m_k)\in\{1,\dots,s\}^k$ for each word. Taking $\varepsilon_q$ small enough that $2s C_4\varepsilon_q$ lies inside the
+absolute convergence radius of the BCH series and factoring out
+$\varepsilon_q^{r_*}$ yields $\|\pi(\mathrm{BCH}(X_q,X_q^*))\|\le C_5\varepsilon_q^{r_*}$
+for a constant $C_5$ independent of $q$. Since $L_*\notin\mathfrak{g}_{r_*-1}$,
+$\|\pi(L_*)\|>0$, so taking $\pi$ of~\eqref{eq:bch-ggstar} gives
+$q\|\pi(L_*)\|\le C_5\varepsilon_q^{r_*}$. Therefore
+$\varepsilon_q\ge(\|\pi(L_*)\|/C_5)^{1/r_*}q^{1/r_*}$, and since
+$\ell_q(\rho_*)=\frac{2}{q}\varepsilon_q$, we obtain
+$\ell_q(\rho_*)\ge c(\rho_*)q^{-(1-1/r_*)}$ for all small $q>0$.
+\end{proof}
+
+\begin{remark}\label{rem:crossover}
+The law is pointwise in the target. As $L_*$ approaches a lower layer of the
+filtration, $\|\pi(L_*)\|\to 0$, so $c(\rho_*)$ and the range of $q$ degenerate. If
+$L_*=L'+\delta L''$ with $L'$ of depth $r'<r_*$, the term $\delta L''$ governs the
+lower bound only once $(q\delta)^{1/r_*}$ exceeds $q^{1/r'}$ up to constants, that
+is for $q\lesssim\delta^{r'/(r_*-r')}$.
+\end{remark}
+
+\begin{proposition}[Extension to arbitrary faithful initial states]\label{prop:general-initial-state}
+\uses{thm:bracket-depth-hierarchy,eq:control-cost,eq:filtration}\ReaderCites{Bhatia07}
+Let $P\subset\mathrm{Herm}_0(n)$ satisfy $\operatorname{Lie}_{\mathbb{R}}(P)=\mathfrak{sl}(n,\mathbb{C})$
+with Hermitian step $s_{\mathrm{Herm}}=\min\{r:\mathrm{Herm}_0(n)\subset\mathfrak{g}_r\}$,
+and let $b,\rho_*\in\mathcal{S}_n$ be distinct faithful states with
+$L_0=L(b)$, $L_*=L(\rho_*)$, and odd bracket depth
+$r_*=\min\{r\ge 1:L_*-L_0\in\mathfrak{g}_r\}$.
+\begin{enumerate}
+\item For every pair $(b,\rho_*)$, $\ell_q(b\to\rho_*)\ge c(b,\rho_*)\,q^{-(1-1/r_*)}$
+      for all sufficiently small $q>0$.
+\item Whenever $r_*\ge s_{\mathrm{Herm}}/3$, the matching upper bound also
+      holds, so $\ell_q(b\to\rho_*)\asymp q^{-(1-1/r_*)}$ as $q\downarrow 0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\uses{thm:bracket-depth-hierarchy,eq:filtration,eq:cartan-split,eq:quotient-distance,eq:ball-box,eq:bch-ggstar}
+\emph{Upper bound ($r_*\ge s_{\mathrm{Herm}}/3$).} The unique positive-definite
+congruence solution $h_q\in\mathrm{SL}(n,\mathbb{C})$ of
+$h_q e^{qL_0}h_q = e^{qL_*}$ is the matrix geometric mean~\cite{Bhatia07}
+\[
+ h_q = e^{-qL_0/2}\bigl(e^{qL_0/2}e^{qL_*}e^{qL_0/2}\bigr)^{1/2}e^{-qL_0/2}.
+\]
+Taking inverses in $h_q e^{qL_0}h_q = e^{qL_*}$ gives
+$h_q^{-1} e^{-qL_0}h_q^{-1} = e^{-qL_*}$; by uniqueness of the
+positive-definite solution, $h_{-q}=h_q^{-1}$, so $\log h_q\in\mathrm{Herm}_0(n)$
+is an odd real-analytic power series in $q$:
+$\log h_q = \frac{q}{2}(L_*-L_0) + O(q^3)$. Since $h_q e^{qL_0/2}$ and
+$e^{qL_*/2}$ satisfy $(h_q e^{qL_0/2})(h_q e^{qL_0/2})^* = e^{qL_*}$, polar
+decomposition gives $h_q = e^{qL_*/2}k_0 e^{-qL_0/2}$ for some
+$k_0\in\mathrm{SU}(n)$, so $\ell_q(b\to\rho_*)\le\frac{2}{q}d_P(I,h_q)$. In the
+privileged coordinates of~\eqref{eq:ball-box}, the leading term
+$\frac{q}{2}(L_*-L_0)\in\mathfrak{g}_{r_*}$ lies in
+$\mathrm{Box}(O(q^{1/r_*}))$, while the $O(q^3)$ Hermitian remainder has
+maximum weight at most $s_{\mathrm{Herm}}$ and hence lies in
+$\mathrm{Box}(O(q^{3/s_{\mathrm{Herm}}}))$. When $r_*\ge s_{\mathrm{Herm}}/3$,
+we have $3/s_{\mathrm{Herm}}\ge 1/r_*$, so
+$h_q\in\mathrm{Box}(O(q^{1/r_*}))$ and $d_P(I,h_q)=O(q^{1/r_*})$, giving
+$\ell_q(b\to\rho_*)=O(q^{-(1-1/r_*)})$.
+
+\emph{Lower bound (unconditional).} By compactness of $\mathrm{SU}(n)$, the
+infimum in~\eqref{eq:quotient-distance} is attained at some $k_q\in\mathrm{SU}(n)$;
+set $g_q:=e^{qL_*/2}k_q e^{-qL_0/2}$ and
+$\varepsilon_q:=d_P(I,g_q)=\frac{q}{2}\ell_q(b\to\rho_*)$. Fix $\delta_0\in(0,r_0)$
+small enough that every $g\in B_{d_P}(I,\delta_0)$ satisfies $g=\exp(X)$ inside
+the absolute convergence ball of the triple BCH expansion and that the mixed
+error term $O(q\|X\|_F)$ below has quotient norm at most
+$\frac{1}{2}q\|\pi(L_*-L_0)\|$. For each small $q>0$, either
+$\varepsilon_q\ge\delta_0$---in which case
+$\ell_q(b\to\rho_*)=\frac{2}{q}\varepsilon_q\ge 2\delta_0 q^{-1}\gg q^{-(1-1/r_*)}$---or
+$\varepsilon_q<\delta_0$, in which case $g_q=\exp(X_q)$ and
+$\exp(qL_*)=\exp(X_q)\exp(qL_0)\exp(X_q^*)$ gives
+\[
+ q(L_*-L_0) = \mathrm{BCH}(X_q,qL_0,X_q^*)-qL_0
+ = \mathrm{BCH}(X_q,X_q^*) + O(q\|X_q\|_F).
+\]
+Projecting by $\pi:\mathfrak{sl}(n,\mathbb{C})\to\mathfrak{sl}(n,\mathbb{C})/\mathfrak{g}_{r_*-1}$
+and applying the BCH estimate from Theorem~\ref{thm:bracket-depth-hierarchy}
+yields $\frac{1}{2}q\|\pi(L_*-L_0)\|\le C_5\varepsilon_q^{r_*}$, hence
+$\varepsilon_q\ge c_0 q^{1/r_*}$ and $\ell_q(b\to\rho_*)=\Omega(q^{-(1-1/r_*)})$.
+\end{proof}
+
+\section{Certified Four-Regime Qutrit Witness}\label{sec:qutrit}
+
+Even on a three-level system ($n=3$), two observables generate a filtration
+that populates four distinct odd bracket depths and hence four distinct
+control-cost scaling regimes.
+
+\begin{theorem}[Four-regime qutrit control-cost witness]\label{thm:qutrit-four-regimes}
+\uses{thm:bracket-depth-hierarchy,prop:general-initial-state,eq:filtration}
+Let $P=\operatorname{span}_{\mathbb{R}}\{A,B\}\subset\mathrm{Herm}_0(3)$ be
+generated by
+\begin{equation}\label{eq:qutrit-witness}
+ A = \begin{pmatrix} -4 & 0 & 0 \\ 0 & -1 & 0 \\ 0 & 0 & 5 \end{pmatrix},
+ \qquad
+ B = \begin{pmatrix} 0 & i & 1 \\ -i & 0 & 1 \\ 1 & 1 & 0 \end{pmatrix}.
+\end{equation}
+Then $\operatorname{Lie}_{\mathbb{R}}(P)=\mathfrak{sl}(3,\mathbb{C})$ has total
+step $s=8$, Hermitian step $s_{\mathrm{Herm}}=7$, and growth vector
+$(2,3,5,8,10,12,14,16)$, with cumulative Hermitian dimensions $(2,4,6,8)$ at
+odd depths $(1,3,5,7)$ as recorded in Table~\ref{tab:qutrit-filtration}.
+Consequently, starting from $I/3$, optimal power-metric steering realizes all
+four scaling regimes $\Theta(1)$ (for $\rho_*\neq I/3$), $\Theta(q^{-2/3})$,
+$\Theta(q^{-4/5})$, and $\Theta(q^{-6/7})$, and for every faithful initial
+state $b\in\mathcal{S}_3$ all off-leaf targets ($r_*\in\{3,5,7\}$) satisfy
+$\ell_q(b\to\rho_*)\asymp q^{-(1-1/r_*)}$.
+\end{theorem}\ReaderInteractive{regimes}
+
+\begin{proof}
+\uses{thm:bracket-depth-hierarchy,prop:general-initial-state,eq:qutrit-witness,app:verification}
+Since the entries of $A$ and $B$ lie in $\mathbb{Z}[i]$, every iterated
+commutator lies in $\mathfrak{sl}(3,\mathbb{Z}[i])$. Exact rational reduced row
+echelon form in $\mathbb{Q}^{18}$ (using real and imaginary matrix entries)
+certifies the cumulative ranks in Table~\ref{tab:qutrit-filtration}, Cartan
+parity at every depth, and eight explicit Hermitian bracket words forming an
+$\mathbb{R}$-basis of $\mathrm{Herm}_0(3)$; independent modular RREF over
+$\mathbb{F}_{1000003}$ and $\mathbb{F}_{1000033}$ confirms ranks $16$, $8$, and
+$8$ with no rank drop (Appendix~\ref{app:verification}). Applying
+Theorem~\ref{thm:bracket-depth-hierarchy} yields the four cost regimes from
+$I/3$. Since $s_{\mathrm{Herm}}=7$ satisfies $s_{\mathrm{Herm}}/3=7/3<3$, every
+off-leaf depth $r_*\in\{3,5,7\}$ obeys $r_*\ge s_{\mathrm{Herm}}/3$, so
+Proposition~\ref{prop:general-initial-state} extends the two-sided scaling to every
+faithful initial state $b\in\mathcal{S}_3$.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\caption{Exact Lie-bracket filtration of the qutrit witness~\eqref{eq:qutrit-witness} in $\mathfrak{sl}(3,\mathbb{C})$ (real dimension $16=8+8$), certified by exact row reduction over $\mathbb{Q}$ on real and imaginary parts, with a consistency check modulo $1000003$ and $1000033$.}
+\label{tab:qutrit-filtration}
+\footnotesize
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+Depth $r$ & $\dim_{\mathbb{R}}\mathfrak{g}_r$ & Herm.\ dim & Skew dim & New dim & Cost scaling ($r_*=r$) \\
+\midrule
+1 & 2/16 & 2/8 & 0/8 & 2 & $\Theta(1)$ ($\rho_*\neq I/3$) \\
+2 & 3/16 & 2/8 & 1/8 & 1 & --- \\
+3 & 5/16 & 4/8 & 1/8 & 2 & $\Theta(q^{-2/3})$ \\
+4 & 8/16 & 4/8 & 4/8 & 3 & --- \\
+5 & 10/16 & 6/8 & 4/8 & 2 & $\Theta(q^{-4/5})$ \\
+6 & 12/16 & 6/8 & 6/8 & 2 & --- \\
+7 & 14/16 & 8/8 & 6/8 & 2 & $\Theta(q^{-6/7})$ \\
+8 & 16/16 & 8/8 & 8/8 & 2 & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Compact-Region Collapse and an Exact \texorpdfstring{$O(q^2)$}{O(q\texttwosuperior)} Obstruction}\label{sec:compact}
+
+For $r_*\ge 3$, unrestricted trajectories achieving
+$\ell_q(\rho_*)\asymp q^{-(1-1/r_*)}$ must leave every fixed compact subset of $\mathcal{S}_n$ as $q\downarrow 0$:
+in~\eqref{eq:log-evolution}, staying inside $\|L(t)\|_F\le R$ forces
+$\|\dot L - A(t)\|_F\le\frac{q^2}{6}R^2\|A(t)\|_F$ (the eigenvalues of
+$\operatorname{ad}_L$ are at most $\sqrt2\,\|L\|_F$ in size), which already implies an
+$\Omega(q^{-2})$ lower bound for all targets outside $P$~\cite{Rudd26a}. We
+now determine what happens to the bracket-depth hierarchy under this compact
+constraint.
+
+For $R>0$, let $\ell_q^{\le R}(\rho_*)$ denote the infimum of
+$\int_0^\tau\|A(t)\|_F\,dt$ over admissible controls $A(t)\in P$ steering
+$L(0)=0$ to $L(\tau)=L(\rho_*)$ while keeping $\|L(t)\|_F\le R$ for all
+$t\in[0,\tau]$. Define the depth-$2$ unitary subgroup and its Hermitian orbit
+span:
+\begin{equation}\label{eq:pk1-def}
+ K_1 := \bigl\langle\exp([P,P])\bigr\rangle \subset \mathrm{SU}(n),
+ \qquad
+ P_{K_1} := \operatorname{span}_{\mathbb{R}}\{U A U^* : U\in K_1,\ A\in P\}
+ \subset \mathrm{Herm}_0(n).
+\end{equation}
+
+\begin{theorem}[Compact-region inverse-square collapse on the orbit span]\label{thm:compact-collapse}
+\uses{eq:congruence-lift,eq:log-evolution,eq:pk1-def,eq:filtration}\ReaderCites{Rudd26a,JS72}
+Let $P\subset\mathrm{Herm}_0(n)$ be a score subspace and let $L_*\in\mathrm{Herm}_0(n)\setminus P$
+with $\rho_*=e^{L_*}/\operatorname{Tr}(e^{L_*})$.
+\begin{enumerate}
+\item For every $R>\|L_*\|_F$, $\ell_q^{\le R}(\rho_*)\ge \frac{6\operatorname{dist}(L_*,P)}{R^2}\,q^{-2}$.
+\item If $L_*\in P_{K_1}$, then for every sufficiently large $R$ (depending on $P$ and
+      $L_*$) there exists $C_0>0$ (independent of $q$) such that for all small $q>0$, an
+      admissible trajectory staying inside $\|L(t)\|_F\le R$ reaches $L(\tau)$
+      with $\|L(\tau)-L_*\|_F\le C_0 q^2$ in control cost at most $C_0 q^{-2}$,
+      regardless of the bracket depth $r_*$ of $L_*$.
+\item Whenever $P_{K_1}=\mathrm{Herm}_0(n)$ (for instance, when $\operatorname{Lie}_{\mathbb{R}}([P,P])=\mathfrak{su}(n)$),
+      for every
+      sufficiently large $R$ (depending on $P$ and $L_*$), the target $\rho_*$ is hit exactly
+      inside $\|L(t)\|_F\le R$ for all small $q>0$, so
+      $\ell_q^{\le R}(\rho_*)\asymp q^{-2}$ as $q\downarrow 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\uses{eq:congruence-lift,eq:log-evolution,eq:pk1-def}
+Part~1 is the compact-region bound of~\cite{Rudd26a}, obtained by integrating
+$\|\dot L-A(t)\|_F\le\frac{q^2}{6}R^2\|A(t)\|_F$ over $[0,\tau]$. The same argument
+shows that reaching any point within $C_0q^2$ of $L_*$ costs at least
+$6(\operatorname{dist}(L_*,P)-C_0q^2)/(R^2q^2)$, so the rate in Part~2 is optimal too.
+
+For Part~2, let $A,B\in P$ have unit Frobenius norm and fix a small step $h>0$.
+Under the congruence lift~\eqref{eq:congruence-lift}, the four-segment loop
+$g_{\mathrm{loop}}(h)=e^{-\frac{qh}{2}B}e^{-\frac{qh}{2}A}e^{\frac{qh}{2}B}e^{\frac{qh}{2}A}$
+takes the form $g_{\mathrm{loop}}(h)=\exp(S+H)$ with skew-Hermitian part
+$S=\frac{q^2 h^2}{4}[B,A]+O(q^4 h^4)\in\mathfrak{su}(n)$ and Hermitian part
+$H=O(q^3 h^3)\in\mathrm{Herm}_0(n)$. To cancel the $O(q^3 h^3)$ Hermitian error
+identically, form the eight-segment Cartan-symmetric loop
+\[
+ g_{\mathrm{sym}}(h)
+ := g_{\mathrm{loop}}(h)\,\bigl(g_{\mathrm{loop}}(h)^*\bigr)^{-1}
+ = e^{-\frac{qh}{2}B}e^{-\frac{qh}{2}A}e^{\frac{qh}{2}B}e^{\frac{qh}{2}A}\,
+   e^{\frac{qh}{2}B}e^{\frac{qh}{2}A}e^{-\frac{qh}{2}B}e^{-\frac{qh}{2}A}.
+\]
+Because $(g_{\mathrm{loop}}(h)^*)^{-1}=\exp(S-H)$, the BCH formula yields
+\[
+ g_{\mathrm{sym}}(h) = \exp(S+H)\exp(S-H)
+ = \exp\!\bigl(2S - [S,H] + O(q^6 h^6)\bigr),
+\]
+where the leading Hermitian error $-[S,H]\in\mathrm{Herm}_0(n)$ is of order
+$O(q^5 h^5)$. Given $\theta\in\mathbb{R}$, repeating $g_{\mathrm{sym}}(h)$ (or
+its reverse) $M=\lfloor 2|\theta|/(q^2 h^2)\rfloor$ times implements a
+left-multiplication $U_{\mathrm{approx}}=\exp(\theta[B,A]+O(q^2 h^2)+O_{\mathrm{Herm}}(q^3 h^3))$
+with total control cost $8Mh=16|\theta|/(q^2 h)+O(h)=O(q^{-2})$. Because
+left-multiplication by $\mathrm{SU}(n)$ acts on $L$ by the Frobenius isometry
+$L\mapsto ULU^*$, $\|L(t)\|_F$ varies by at most $O(h)$ throughout the $M$ loops,
+and the cumulative Hermitian error in $\log(g g^*)$ is $O(q^3 h^3)$ (i.e.\ $O(q^2 h^3)$
+in $L$).
+
+The one-parameter groups $\exp(\mathbb{R}[B',A'])$ with $A',B'\in P$ generate the
+connected (immersed) Lie subgroup $K_1$~\cite{JS72}, so every $U\in K_1$ is a finite product of
+exponentials $\exp(\theta_i[B_i,A_i])$ with unit-norm $A_i,B_i\in P$. Composing
+$O(1)$ iterated Cartan-symmetric loops therefore implements left-multiplication by
+some $\widetilde U=U\exp(O(q^2h^2)+O_{\mathrm{Herm}}(q^3h^3))$ at cost $O(q^{-2})$, and
+the reversed control implements $\widetilde U^{-1}$ exactly. Write
+$L_*=\sum_{j=1}^m c_j X_j$ with $X_j=U_jA_jU_j^*$, $U_j\in K_1$ and $A_j\in P$. For each
+$j$ in turn apply $\widetilde U_j^{-1}$, the $P$-flow $e^{qc_jA_j/2}$ and
+$\widetilde U_j$. The resulting congruence factor is
+\[
+ g(\tau)=\prod_{j}\exp\Bigl(\frac q2 c_j\widetilde X_j\Bigr),
+ \qquad
+ \widetilde X_j:=\widetilde U_jA_j\widetilde U_j^{-1}=X_j+Z_j+O(q^3),
+\]
+where $Z_j=O(q^2)$ is Hermitian. During the loops $\|L\|_F$ changes by $O(h)$ and during the
+flows by at most $|c_j|\,\|A_j\|_F+O(q^2)$, so the path stays inside $\|L\|_F\le R$ for large $R$. If all
+$\widetilde X_j$ were Hermitian, $g(\tau)g(\tau)^*$ would be a palindromic product whose
+inverse is obtained by $q\mapsto-q$ in the exponents, so its logarithm would be odd in
+that variable and have no quadratic term. The non-Hermitian parts are $O(q^3)$ and
+change the logarithm by $O(q^4)$. Hence
+$\log(g(\tau)g(\tau)^*)=q\sum_{j=1}^m c_jX_j+O(q^3)$, giving
+$\|L(\tau)-L_*\|_F=O(q^2)$ at total cost $O(q^{-2})$.
+
+For Part~3, when $P_{K_1}=\mathrm{Herm}_0(n)$ we fix $m=n^2-1$ pairs
+$(U_j,A_j)$ whose conjugates $X_j=U_jA_jU_j^*$ form a basis of $\mathrm{Herm}_0(n)$.
+Fix $h>0$ and use loop counts that depend on $q$ but not on $c=(c_1,\dots,c_m)$. Then
+the $\widetilde X_j$ do not depend on $c$, and $\log(g(\tau)g(\tau)^*)$ is an analytic
+function of $qc_1,\dots,qc_m$ and the $\widetilde X_j$. The expansion above therefore
+holds together with its first derivatives in $c$, so the endpoint map
+$\Phi_q:c\mapsto L(\tau)$ satisfies $\Phi_q(c)=\sum_{j=1}^m c_jX_j+O(q^2)$ in $C^1$ on
+bounded sets of $c$. The limit map is a linear isomorphism, so by the inverse function
+theorem, for all sufficiently small $q>0$ there are coefficients that hit $L_*$ exactly
+while staying inside $\|L(t)\|_F\le R$ with cost $O(q^{-2})$.
+\end{proof}
+
+When $\dim P=2$, however, $K_1=\{\exp(\theta D):\theta\in\mathbb{R}\}$ is
+one-dimensional and $P_{K_1}$ is strictly smaller than $\mathrm{Herm}_0(n)$.
+In the qutrit witness~\eqref{eq:qutrit-witness}, exact rational RREF certifies
+$\dim P_{K_1}=7$ (covering depth-$3$, depth-$5$, and one depth-$7$ direction),
+leaving a unique orthogonal complement spanned by $H_0=i[B,A]$ at depth~$7$.
+In this direction the leading double-bracket dynamics~\eqref{eq:log-evolution}
+retain an exact integrability obstruction on every affine $P$-plane.
+
+\begin{theorem}[Exact second-order obstruction for the phase commutator]\label{thm:iD-obstruction}
+\uses{eq:log-evolution,eq:pk1-def,eq:qutrit-witness,eq:filtration}\ReaderCites{Rudd26a}
+Let $P=\operatorname{span}_{\mathbb{R}}\{A,B\}\subset\mathrm{Herm}_0(n)$ be
+two-dimensional with $D=[B,A]\neq 0$, and set $H_0:=iD\in\mathrm{Herm}_0(n)$.
+\begin{enumerate}
+\item $H_0$ is Hilbert--Schmidt orthogonal to $P_{K_1}$.
+\item Along~\eqref{eq:log-evolution} inside $\|L(t)\|_F\le R$,
+      $\frac{d}{dt}\operatorname{Tr}(H_0 L) = \frac{q^2}{12}\,\omega(L)[A(t)] + O(q^4 R^4\|A(t)\|_F)$,
+      where the $O(q^2)$ drift $1$-form $\omega(L)[X]:=\operatorname{Tr}(H_0[L,[L,X]])$
+      is closed (hence exact) on every affine plane $L_1+P$:
+      \begin{equation}\label{eq:exact-one-form}
+       d\omega(L)[B,A] = 3\operatorname{Tr}(H_0[L,D]) = 0.
+      \end{equation}
+      In particular, for any closed $P$-control loop ($\int_0^\tau A(t)\,dt=0$)
+      of $O(1)$ $L^1$-cost starting at $L_1$ inside $\|L(t)\|_F\le R$, the net
+      change in $\operatorname{Tr}(H_0 L)$ vanishes at order $q^2$ (leaving
+      only $O(q^4)$).
+\item In the qutrit witness~\eqref{eq:qutrit-witness}, $\dim P_{K_1}=7$,
+      $P_{K_1}^\perp=\mathbb{R}H_0$, and $H_0$ enters the bracket filtration
+      at depth~$7$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\uses{eq:log-evolution,eq:pk1-def,eq:qutrit-witness,eq:filtration,app:verification}
+\emph{Part 1.} By cyclicity of the trace,
+$\operatorname{Tr}(H_0 A)=i\operatorname{Tr}((BA-AB)A)=0$ and
+$\operatorname{Tr}(H_0 B)=0$. Because every $U=\exp(\theta D)\in K_1$ commutes
+with $H_0=iD$, we have $\operatorname{Tr}(H_0\,UXU^*)=\operatorname{Tr}(H_0 X)=0$
+for all $X\in P$, so $H_0\perp P_{K_1}$.
+
+\emph{Part 2.} Pairing~\eqref{eq:log-evolution} with $H_0$ annihilates the
+leading term $A(t)\in P$ and leaves
+$\frac{d}{dt}\operatorname{Tr}(H_0 L)=\frac{q^2}{12}\omega(L)[A(t)]+O(q^4)$.
+Differentiating $\omega(L)[A]=\operatorname{Tr}(H_0[L,[L,A]])$ in direction
+$B$ and subtracting the $(A\leftrightarrow B)$ term gives
+\begin{align*}
+ d\omega(L)[B,A]
+ &= \operatorname{Tr}\!\bigl(H_0([B,[L,A]] + [L,[B,A]] - [A,[L,B]] - [L,[A,B]])\bigr)\\
+ &= 3\operatorname{Tr}\!\bigl(H_0[L,D]\bigr)
+  = 3\operatorname{Tr}\!\bigl([D,iD]\,L\bigr) = 0,
+\end{align*}
+where we used the Jacobi identity $[B,[L,A]]-[A,[L,B]]=[L,[B,A]]=[L,D]$ and
+$[D,iD]=0$. Because $L_1+P$ is contractible, a closed $1$-form on $L_1+P$ is
+exact, so its integral around any closed $P$-loop vanishes identically.
+
+\emph{Part 3.} Verified by exact row reduction over $\mathbb{Q}$, with a modular consistency check,
+in Appendix~\ref{app:verification}.
+\end{proof}
+
+Depth~$7$ is the least possible for every pair of observables, and not a special
+feature of the witness.
+
+\begin{lemma}[The phase commutator has depth at least seven]\label{lem:depth-seven}
+\uses{eq:filtration,eq:cartan-split,eq:control-cost}
+Let $P=\operatorname{span}_{\mathbb{R}}\{A,B\}\subset\mathrm{Herm}_0(n)$ with
+$D=[B,A]\neq 0$ and $H_0=iD$. Then $H_0$ is Hilbert--Schmidt orthogonal to
+$\mathfrak{g}_5\cap\mathrm{Herm}_0(n)$. In particular $H_0\notin\mathfrak{g}_5$, and if
+$\operatorname{Lie}_{\mathbb{R}}(P)=\mathfrak{sl}(n,\mathbb{C})$, every target with
+$\operatorname{Tr}(H_0L_*)\neq 0$ has $r_*\ge 7$ and
+$\ell_q(\rho_*)\ge c(\rho_*)q^{-6/7}$ for all small $q>0$.
+\end{lemma}
+
+\begin{proof}
+\uses{eq:filtration,eq:cartan-split,thm:bracket-depth-hierarchy,thm:iD-obstruction}
+By~\eqref{eq:cartan-split}, $\mathfrak{g}_5\cap\mathrm{Herm}_0(n)$ is spanned by brackets
+of one, three and five elements of $P$. Since $[P,P]=\mathbb{R}D$, these are elements
+$a$, $[a,D]$ and $[a,[b,[c,D]]]$ with $a,b,c\in P$. First,
+$\operatorname{Tr}(Da)=0$ as in Theorem~\ref{thm:iD-obstruction}, and
+$\operatorname{Tr}(D[a,D])=0$ by cyclicity. For the last kind put
+$T(a,b,c)=\operatorname{Tr}(D[a,[b,[c,D]]])$. Invariance of the trace form gives
+$T(a,b,c)=-T(c,b,a)$. The Jacobi identity with $[a,b]\in\mathbb{R}D$ gives
+$T(a,b,c)-T(b,a,c)\in\mathbb{R}\operatorname{Tr}(D[D,[c,D]])=0$ and
+$T(a,b,c)-T(a,c,b)\in\mathbb{R}\operatorname{Tr}(D[a,[D,D]])=0$, so $T$ is symmetric in
+all three arguments. Hence $T=-T=0$. If $\operatorname{Tr}(H_0L_*)\neq 0$, then
+$L_*\notin\mathfrak{g}_5$, and $r_*$ is odd, so $r_*\ge 7$ and
+Theorem~\ref{thm:bracket-depth-hierarchy} applies.
+\end{proof}
+
+In a bounded region the cost along $i[B,A]$ is much larger, because the leading
+drift is exact and a control accumulates this component only at the next order.
+
+\begin{theorem}[Inverse-fourth-power lower bound along the phase commutator]\label{thm:fourth-power}
+\uses{eq:log-evolution,thm:iD-obstruction,eq:qutrit-witness,eq:pk1-def}
+Let $P=\operatorname{span}_{\mathbb{R}}\{A,B\}$, $D=[B,A]\neq 0$ and $H_0=iD$ be as
+in Theorem~\ref{thm:iD-obstruction}, and let $L_*\in\mathrm{Herm}_0(n)$ satisfy
+$\operatorname{Tr}(H_0L_*)\neq 0$. For every $R>\|L_*\|_F$ there are constants
+$c_R,q_R>0$, depending on $P$, $L_*$ and $R$, such that
+\begin{equation}\label{eq:fourth-power}
+ \ell_q^{\le R}(\rho_*)\ge c_R\,q^{-4}
+ \qquad (0<q<q_R),
+\end{equation}
+where the infimum over an empty set of controls is $+\infty$. In the qutrit
+witness~\eqref{eq:qutrit-witness} this holds for every target outside $P_{K_1}$.
+\end{theorem}
+
+\begin{proof}
+\uses{eq:log-evolution,thm:iD-obstruction}
+Write $L=x+y$ with $x\in P$ and $y\in P^\perp$, and define the cubic polynomial
+\[
+ W(L) := \int_0^1 \omega(sx+y)[x]\,ds,
+ \qquad W(0)=0.
+\]
+By Theorem~\ref{thm:iD-obstruction} the form $\omega$ is closed on the affine plane
+$y+P$, so $dW(L)[X]=\omega(L)[X]$ for every $X\in P$. Along an admissible path
+inside $\|L\|_F\le R$ put $E(t)=\dot L-A(t)$. Then
+$\|E(t)\|_F\le\frac{q^2}{6}R^2\|A(t)\|_F$ by~\eqref{eq:log-evolution}, and since
+$A(t)\in P$,
+\[
+ \frac{d}{dt}W(L) = \omega(L)[A(t)] + dW(L)[E(t)]
+ = \omega(L)[A(t)] + O_R(q^2\|A(t)\|_F).
+\]
+Substituting this into the second part of Theorem~\ref{thm:iD-obstruction} and
+integrating from $L(0)=0$ to $L(\tau)=L_*$ gives
+\[
+ \operatorname{Tr}(H_0L_*)
+ = \frac{q^2}{12}W(L_*) + O_R\!\left(q^4\int_0^\tau\|A(t)\|_F\,dt\right).
+\]
+The left side is a fixed nonzero number and the first term on the right tends to
+zero, so $\int_0^\tau\|A(t)\|_F\,dt\ge c_Rq^{-4}$ for all small $q>0$. In the
+qutrit witness $P_{K_1}^\perp=\mathbb{R}H_0$, so $L_*\notin P_{K_1}$ means exactly
+that $\operatorname{Tr}(H_0L_*)\neq 0$.
+\end{proof}
+
+\section{Quantitative Noisy Holonomy Tomography}\label{sec:tomography}
+
+We now turn from power metrics to arbitrary normalized symmetric Petz monotone
+metrics $g_f$ ($f(1)=1$, $tf(1/t)=f(t)$). On the three-dimensional real qutrit
+block slice $\mathcal{M}_3\subset\mathcal{S}_3$ of real block-diagonal states
+$\rho=\mathrm{diag}(\rho_{2\times 2},\lambda_3)$ with active $2\times 2$ block
+eigenvalues $\lambda_1>\lambda_2>0$, log-eigenvalue gap $r=\log(\lambda_1/\lambda_2)>0$,
+block angle $\varphi$ (the eigenvectors of the block turn by $\varphi/2$), and spectator log-ratio
+$t=\log(\lambda_1\lambda_2/\lambda_3^2)$, the score-flow distribution of the noncommuting
+pair $E_{11}-\frac13I$ and $E_{12}+E_{21}$ obeys the Pfaffian~\cite{Rudd26a}
+$dt=\cos\varphi\,dr-b(r)\sin\varphi\,d\varphi$, where
+\begin{equation}\label{eq:b-of-r}
+ b(r) = \frac{e^r-1}{f(e^r)},
+ \qquad
+ f(e^r) = \frac{e^r-1}{b(r)}.
+\end{equation}
+Integrating around a rectangular loop $[r_0,r]\times[\varphi_1,\varphi_2]$
+produces the exact holonomy~\cite{Rudd26a}
+\begin{equation}\label{eq:rect-holonomy}
+ \Delta t(r_0,r;\varphi_1,\varphi_2)
+ = \bigl[(r-r_0)-(b(r)-b(r_0))\bigr](\cos\varphi_1-\cos\varphi_2).
+\end{equation}
+This net change of $t$ around a loop closed in $(r,\varphi)$ is what we call the
+\emph{holonomy}. We analyze the inverse problem of recovering $f$ and discriminating
+between Petz metrics from noisy observations of~\eqref{eq:rect-holonomy}. The
+noise level $\sigma$ is assumed not to depend on the loop, and the inner radius
+$r_0>0$, which avoids the singular point $r=0$, is called the \emph{anchor}.
+
+\begin{proposition}[Optimal loop angles and universal cubic anchor bound]\label{prop:holonomy-optimal-anchor}
+\uses{eq:b-of-r,eq:rect-holonomy}\ReaderCites{Petz96,KA80,Bhatia97,Rudd26a}
+Let $f$ be any normalized symmetric operator monotone function and define
+$b(r)$ by~\eqref{eq:b-of-r}.
+\begin{enumerate}
+\item For every radial interval $[r_0,r]$, $|\cos\varphi_1-\cos\varphi_2|\le 2$,
+      with equality if and only if $\{\varphi_1,\varphi_2\}=\{0,\pi\}\pmod{2\pi}$.
+      Thus $\varphi_1=0$, $\varphi_2=\pi$ maximizes the size of the holonomy
+      signal, with $\Delta t(r_0,r;0,\pi)=2[(r-r_0)-(b(r)-b(r_0))]$.
+\item The function $b(r)$ is odd and real-analytic on $\mathbb{R}$, satisfies
+      the universal sandwich
+      \begin{equation}\label{eq:b-sandwich}
+       2\tanh(r/2) \le b(r) \le \sinh(r) \qquad (\forall r>0),
+      \end{equation}
+      and has the Taylor expansion
+      $b(r)=r-\bigl(\frac{1}{12}+\frac{f''(1)}{2}\bigr)r^3+O(r^5)$ at $r=0$.
+\item Consequently, replacing the polar singularity $r_0=0$ by any anchor
+      $r_0>0$ introduces a universal, metric-independent bias bounded by
+      \begin{equation}\label{eq:cubic-anchor}
+       |b(r_0)-r_0| \le \sinh(r_0)-r_0 \le \frac{r_0^3}{6}\cosh(r_0).
+      \end{equation}
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+\uses{eq:b-of-r,eq:rect-holonomy}
+Part~1 is immediate from~\eqref{eq:rect-holonomy} since $|\cos\varphi|\le 1$.
+For Part~2, L\"owner's theorem on the analyticity of operator monotone functions on
+$(0,\infty)$~\cite{Bhatia97} implies $b(r)$ is real-analytic on $\mathbb{R}$, and
+$f(e^{-r})=e^{-r}f(e^r)$ gives $b(-r)=(e^{-r}-1)/(e^{-r}f(e^r))=-b(r)$, so $b$
+is odd. Every normalized
+symmetric operator monotone function obeys $\frac{2t}{t+1}\le f(t)\le\frac{t+1}{2}$
+for all $t>0$~\cite{KA80,Petz96}; substituting $t=e^r$ into~\eqref{eq:b-of-r}
+yields $2\tanh(r/2)\le b(r)\le\sinh(r)$. Differentiating $tf(1/t)=f(t)$ at
+$t=1$ gives $f'(1)=1/2$, so
+$f(e^r)=1+\frac{r}{2}+(\frac{1}{4}+\frac{f''(1)}{2})r^2+O(r^3)$; dividing
+$e^r-1=r+\frac{r^2}{2}+\frac{r^3}{6}+O(r^4)$ by $f(e^r)$ yields the stated
+$r^3$ coefficient (with vanishing $r^2$ term by oddness). For Part~3,
+\eqref{eq:b-sandwich} implies
+$|b(r_0)-r_0|\le\max\{\sinh(r_0)-r_0,\,r_0-2\tanh(r_0/2)\}=\sinh(r_0)-r_0$
+for all $r_0>0$ (since $r_0-2\tanh(r_0/2)\le r_0^3/12 < \sinh(r_0)-r_0$), and
+Taylor's remainder theorem gives $\sinh(r_0)-r_0\le\frac{r_0^3}{6}\cosh(r_0)$.
+\end{proof}
+
+\begin{proposition}[Pointwise stability and noise amplification]\label{prop:holonomy-stability}
+\uses{eq:b-of-r,eq:rect-holonomy,eq:power-metric,prop:holonomy-optimal-anchor}
+Given a noisy measurement $\widehat{\Delta t}=\Delta t(r_0,r;0,\pi)+\eta$ on
+$[r_0,r]\times[0,\pi]$, define the plug-in estimators
+\begin{equation}\label{eq:holonomy-estimator}
+ \hat b(r) := r - \frac{\widehat{\Delta t}}{2},
+ \qquad
+ \hat f(e^r) := \frac{e^r-1}{\hat b(r)}.
+\end{equation}
+Set $\delta_b := \frac{|\eta|}{2}+\frac{r_0^3}{6}\cosh(r_0)$. Then
+$|\hat b(r)-b(r)|\le\delta_b$, and whenever $\delta_b<b(r)$ (guaranteed
+universally when $\delta_b<2\tanh(r/2)$),
+\begin{equation}\label{eq:f-stability}
+ \frac{|\hat f(e^r)-f(e^r)|}{f(e^r)}
+ \le \frac{\delta_b}{b(r)-\delta_b},
+ \qquad
+ |\hat f(e^r)-f(e^r)|
+ \le \frac{f(e^r)^2}{e^r-1}\cdot\frac{\delta_b}{1-\delta_b/b(r)}.
+\end{equation}
+In particular, as $r\to\infty$, the relative-error bound
+$\delta_b/(b(r)-\delta_b)$ decreases to the positive limit
+$\frac{q\delta_b}{2-q\delta_b}$ for every power metric $f_q$
+($0<q\le 1$, whenever $\delta_b<2/q$), decays as $O(\delta_b/r)$ for BKM
+($f_0$), and decays exponentially as $O(\delta_b e^{-r})$ for the harmonic-mean
+metric $f_{\min}(t)=2t/(t+1)$.
+\end{proposition}
+
+\begin{proof}
+\uses{eq:b-of-r,eq:rect-holonomy,eq:power-metric,eq:cubic-anchor,prop:holonomy-optimal-anchor}
+By~\eqref{eq:rect-holonomy} and~\eqref{eq:holonomy-estimator},
+$\hat b(r)-b(r) = (r_0-b(r_0)) - \eta/2$, so~\eqref{eq:cubic-anchor} gives
+$|\hat b(r)-b(r)|\le\delta_b$. When $\delta_b<b(r)$, we have
+$\hat b(r)\ge b(r)-\delta_b>0$, and~\eqref{eq:b-of-r} yields
+\[
+ \frac{|\hat f(e^r)-f(e^r)|}{f(e^r)}
+ = \frac{|b(r)-\hat b(r)|}{\hat b(r)}
+ \le \frac{\delta_b}{b(r)-\delta_b}.
+\]
+Multiplying by $f(e^r)=(e^r-1)/b(r)$ gives the absolute bound in~\eqref{eq:f-stability}.
+The large-$r$ asymptotics follow immediately from $b_{f_q}(r)=\frac{2}{q}\tanh(qr/2)\to 2/q$,
+$b_{f_0}(r)=r$, and $b_{f_{\min}}(r)=\sinh(r)$.
+\end{proof}
+
+\begin{proposition}[Sample-complexity dichotomy for metric discrimination]\label{prop:holonomy-sample-complexity}
+\uses{prop:holonomy-optimal-anchor,eq:b-of-r,eq:rect-holonomy,eq:power-metric}\ReaderCites{Tsybakov09}
+Let $f_1,f_2$ be two Petz metrics (here the subscripts only number them) with $b_{f_1}(r)\neq b_{f_2}(r)$ at radius
+$r>0$, and choose an anchor $r_0>0$ satisfying
+$\frac{r_0^3}{6}\cosh(r_0)\le\frac{1}{4}|b_{f_1}(r)-b_{f_2}(r)|$. Suppose $N$
+independent loop measurements $\widehat{\Delta t}_j=\Delta t(r_0,r;0,\pi)+\eta_j$
+have independent zero-mean $\sigma$-sub-Gaussian noise $\eta_j$. Then the
+threshold test on the empirical mean $\overline{\Delta t}_N$ distinguishes
+$f_1$ from $f_2$ with error probability at most $\alpha\in(0,1/2]$ whenever
+\begin{equation}\label{eq:sample-complexity}
+ N \ge \frac{8\sigma^2\log(2/\alpha)}{\bigl(b_{f_1}(r)-b_{f_2}(r)\bigr)^2}.
+\end{equation}
+For discriminating BKM ($f_0$) from a power metric $f_q$ ($0<q\le 1$) at
+$\alpha\in(0,1/4]$:
+\begin{enumerate}
+\item With outer radius $r=R$ fixed, the upper bound~\eqref{eq:sample-complexity}
+      scales as $O(\sigma^2 q^{-4} R^{-6}\log(1/\alpha))$, uniformly for $qR\le 1$, and any
+      anchor $r_0\le R/2$ is allowed.
+      Conversely, under i.i.d.\ Gaussian noise $\eta_j\sim\mathcal{N}(0,\sigma^2)$,
+      any test using $N$ rectangular loops inside $[0,R]$, possibly different and chosen
+      adaptively, with maximum error
+      probability at most $\alpha$ requires
+      $N\ge\frac{72\sigma^2\log(1/(4\alpha))}{q^4 R^6}$, so for $\alpha\in(0,1/8]$ the
+      minimax sample complexity is $\Theta(\sigma^2 q^{-4} R^{-6}\log(1/\alpha))$ when
+      $qR\le 1$.
+\item With unrestricted radius, choosing $r=2/q$ gives
+      $|b_{f_0}(2/q)-b_{f_q}(2/q)|=\frac{2}{q}(1-\tanh 1)=\Theta(q^{-1})$,
+      reducing~\eqref{eq:sample-complexity} to
+      $N=O(\sigma^2 q^2\log(1/\alpha))$ (so $O(1)$ loops suffice as $q\downarrow 0$).
+\end{enumerate}
+\end{proposition}\ReaderInteractive{discrimination}
+
+\begin{proof}
+\uses{prop:holonomy-optimal-anchor,eq:cubic-anchor,eq:b-of-r,eq:rect-holonomy,eq:power-metric}
+Under $f_i$, the true mean of $\overline{\Delta t}_N$ is
+$\mu_i=2[(r-r_0)-(b_{f_i}(r)-b_{f_i}(r_0))]$, and by~\eqref{eq:cubic-anchor}
+and the choice of $r_0$,
+$|\mu_1-\mu_2|\ge 2|b_{f_1}(r)-b_{f_2}(r)| - 2\cdot\frac{2r_0^3}{6}\cosh(r_0) \ge |b_{f_1}(r)-b_{f_2}(r)|$.
+The midpoint threshold test misclassifies only if
+$|\frac{1}{N}\sum_{j=1}^N\eta_j|\ge\frac{1}{2}|\mu_1-\mu_2|\ge\frac{1}{2}|b_{f_1}(r)-b_{f_2}(r)|$.
+By the sub-Gaussian Chernoff bound
+$\mathbb{P}(|\overline{\eta}_N|\ge\tau)\le 2\exp(-N\tau^2/(2\sigma^2))$,
+this probability is at most $\alpha$ whenever~\eqref{eq:sample-complexity}
+holds. Substituting $b_{f_0}(r)=r$ and $b_{f_q}(r)=\frac{2}{q}\tanh(qr/2)$
+yields the upper bounds in Parts~1 and~2, since $x-\tanh x\ge c\,x^3$ on
+$[0,\frac12]$ for some $c>0$. For this pair
+$b_{f_0}(r)-b_{f_q}(r)=r-\frac2q\tanh\frac{qr}{2}$ is convex on $[0,\infty)$ and
+vanishes at $0$, so its value at any $r_0\le r/2$ is at most half of its value at
+$r$. This again gives $|\mu_1-\mu_2|\ge|b_{f_0}(r)-b_{f_q}(r)|$ without the anchor
+condition.
+
+For the matching Gaussian lower bound in Part~1, let $Q_1,Q_2$ be the laws of
+the $N$ observations under $f_0$ and $f_q$. For any single rectangular loop
+$[r_0,r]\times[\varphi_1,\varphi_2]$ inside $[0,R]$ let $\mu_1,\mu_2$ be the two
+means. Since
+$x\mapsto x-\tanh x$ is nondecreasing on $[0,\infty)$ and satisfies
+$x-\tanh x\le x^3/3$, we have
+\[
+ |\mu_1-\mu_2|
+ \le 2\bigl|(r-b_{f_q}(r))-(r_0-b_{f_q}(r_0))\bigr|
+ \le 2\Bigl(R-\frac{2}{q}\tanh\frac{qR}{2}\Bigr)
+ \le \frac{q^2 R^3}{6}.
+\]
+Hence each observation, conditionally on the earlier ones, contributes at most
+$\frac{(\mu_1-\mu_2)^2}{2\sigma^2}\le\frac{q^4R^6}{72\sigma^2}$ to the divergence, and by
+the chain rule $D_{\mathrm{KL}}(Q_1\|Q_2)\le\frac{Nq^4R^6}{72\sigma^2}$.
+By the Bretagnolle--Huber inequality~\cite{Tsybakov09}, any test with maximum error probability
+at most $\alpha\in(0,1/4]$ obeys $2\alpha\ge\frac{1}{2}\exp(-D_{\mathrm{KL}}(Q_1\|Q_2))$,
+which gives $N\ge\frac{72\sigma^2\log(1/(4\alpha))}{q^4 R^6}$.
+\end{proof}
+
+\section{Conclusions and Open Problems}\label{sec:conclusions}
+
+We have established a quantitative sub-Riemannian control geometry for the
+power family of Petz monotone metrics and a matching noisy inverse theory for
+qutrit holonomy tomography. The common mechanism is that the power exponent
+$q\in(0,1]$ governs the curvature scale of $\mathbb{P}_n=\mathrm{SL}(n,\mathbb{C})/\mathrm{SU}(n)$:
+flattening the symmetric space to BKM ($q\downarrow 0$) leaves convex
+expectation matching uniformly bounded~\cite{Rudd26a}, splits unrestricted
+state steering into a fractional hierarchy $q^{-(1-1/r_*)}$ indexed
+by odd Lie-bracket depth, brings compact-region steering to order $q^{-2}$ on
+$P_{K_1}$ up to an $O(q^2)$ endpoint error and to at least order $q^{-4}$ along
+$i[B,A]$ for two observables, and imposes a sixth-power compact-radius penalty $q^{-4}R^{-6}$
+on metric discrimination that vanishes under large-purity loops. Together with
+the companion study of quantum exponential families~\cite{Rudd26a}, this
+illustrates a broader principle: integrability confines trajectories to
+low-dimensional leaves, whereas its failure opens controllable directions. The
+sub-Riemannian filtration sets the order of their cost for unrestricted routes;
+in a bounded region the orbit span and the phase commutator take over that role.
+
+Three concrete problems remain open:
+\begin{enumerate}
+\item \emph{Exact compact-region cost of $i[B,A]$:} For $\dim P=2$,
+      Theorem~\ref{thm:fourth-power} gives
+      $\ell_q^{\le R}(e^{cH_0}/\operatorname{Tr}e^{cH_0})=\Omega(q^{-4})$ for $c\neq 0$.
+      What is the true order for large $R$? The bound uses only the leading drift, and
+      cancellations at higher order in $q$ could make the cost larger still.
+\item \emph{General initial states at low bracket depth ($r_*<s_{\mathrm{Herm}}/3$):}
+      When $b\neq I/n$ and $L_*-L_0\in P$ ($r_*=1$), does $\ell_q(b\to\rho_*)$
+      remain $O(1)$ as $q\downarrow 0$, or can the $O(q^3)$ congruence
+      remainder force divergence depending on how $\operatorname{ad}_{L_0}$
+      interacts with $\mathfrak{g}_r$?
+\item \emph{Global Kubo--Ando measure inversion:} Can pointwise noisy
+      holonomy estimates $\hat f(e^{r_k})$ be regularized into a minimax-optimal
+      estimator of the probability measure $\mu$ on $[0,1]$ that represents $f$ in the
+      Kubo--Ando integral formula~\cite{KA80}?
+\end{enumerate}
+
+\appendix
+\section{Computational Verification}\label{app:verification}
+
+The algebraic filtration ranks in Theorem~\ref{thm:qutrit-four-regimes}
+(Table~\ref{tab:qutrit-filtration}) and the seven-dimensional $K_1$-orbit span
+and depth-$7$ membership of $i[B,A]$ in Theorem~\ref{thm:iD-obstruction} rest
+on exact row reduction over $\mathbb{Q}$ applied to the real and imaginary parts of
+the matrix entries, with a consistency check modulo $1000003$ and $1000033$. All other theorems in this paper
+are proved analytically. The certificate certifies only the exact algebraic
+ranks, parity, orthogonality, and bracket words for the fixed qutrit pair
+in~\eqref{eq:qutrit-witness}; it does not estimate the implicit constants in
+the Ball--Box theorem. Full details are recorded in
+\texttt{verification/README.md}. Replay from the paper root with
+\texttt{python3 verification/bracket\_filtration\_cert.py --check} and
+\texttt{sha256sum -c verification/MANIFEST.sha256}; the SHA-256 of
+\texttt{verification/MANIFEST.sha256} is
+\texttt{213474321e480b321357f7e098f00e1b074804c22533c0b6266ff6f16583612c}.
+
+\input{references}
+\end{document}

@@ -1,0 +1,61 @@
+{
+ "context": "A [monotone metric](source:cdn22) turns each observable into a flow on quantum states. For the Bogoliubov–Kubo–Mori metric the flows of a space \\(P\\) of observables stay on a flat exponential family. For every other member \\(f_q\\) of the power family, \\(0<q\\le1\\), [two generic observables on at least three levels reach every state](source:rudd26a). What does that freedom cost as \\(q\\) falls to zero? The [cost](term:sub-riemannian-cost) is the total size \\(\\int\\|A(t)\\|_F\\,dt\\) of the control. The answer depends on the bracket depth \\(r_*\\) of the target, the length of the iterated brackets of observables needed to produce its logarithm. From \\(I/n\\) the least cost is of order \\(q^{-(1-1/r_*)}\\).",
+ "figure": {
+  "title": "How does the cost grow as q falls?",
+  "text": "Choose the depth of the target and move \\(q\\) toward zero. Depth 1 costs the same at every \\(q\\). Deeper targets give steeper lines, but none is as steep as \\(q^{-1}\\). Then confine the route to a bounded region. Every target of depth 3 or more now costs at least a multiple of \\(q^{-2}\\)."
+ },
+ "results": [
+  [
+   "thm:bracket-depth-hierarchy",
+   "The order of the least cost from \\(I/n\\) when any route is allowed. Upper and lower bounds agree up to constants that depend on the target."
+  ],
+  [
+   "thm:compact-collapse",
+   "Here the traceless logarithm \\(L(t)\\) of the state must satisfy \\(\\|L(t)\\|_F\\le R\\). Every target outside \\(P\\) costs at least a multiple of \\(q^{-2}\\). For large \\(R\\) and small \\(q\\) this rate is enough to come within \\(O(q^2)\\) of any target in the span \\(P_{K_1}\\) of the rotated observables \\(UAU^*\\)."
+  ],
+  [
+   "prop:holonomy-sample-complexity",
+   "How many noisy qutrit loops tell \\(f_q\\) from the Bogoliubov–Kubo–Mori metric. With logarithmic eigenvalue gaps up to \\(R\\) the number is of order \\(q^{-4}R^{-6}\\) under Gaussian noise. Gaps of \\(2/q\\) need only a bounded number."
+  ]
+ ],
+ "matters": [
+  "All four rates \\(q^0\\), \\(q^{-2/3}\\), \\(q^{-4/5}\\) and \\(q^{-6/7}\\) occur for [one explicit pair of qutrit observables](result:thm:qutrit-four-regimes).",
+  "With two observables, one direction resists a bounded route even more. Every target with a component along the phase commutator \\(i[B,A]\\) costs [at least a multiple of \\(q^{-4}\\)](result:thm:fourth-power), because the leading drift in that direction [cancels](result:thm:iD-obstruction) around closed control loops.",
+  "The flows are mathematical controls. They need not be physical quantum channels."
+ ],
+ "related": [
+  {
+   "paper": "monotone-quantum-exponential-families",
+   "relation": "Shows when the flows stay on a leaf, when two observables reach every state, and how a loop reveals the metric."
+  }
+ ],
+ "sources": {
+  "cdn22": {
+   "url": "https://doi.org/10.3390/math10152613",
+   "title": "Group Actions and Monotone Quantum Metric Tensors",
+   "citation": "F. M. Ciaglia and F. Di Nocera, Mathematics 10(15) (2022), 2613, arXiv:2206.10394",
+   "text": "Introduces the power family of symmetric Petz monotone metrics whose expectation gradients and unitary rotations close into a transitive congruence action of GL(n, C)."
+  },
+  "rudd26a": {
+   "url": "https://doi.org/10.5281/zenodo.25508271",
+   "title": "Quantum Exponential Families for Petz Monotone Metrics: Universal Classification, Power Leaves, and Single-Qutrit Obstructions",
+   "citation": "T. Rudd, Zenodo preprint, December 2026",
+   "text": "Establishes the universal integrability trichotomy for Petz monotone metrics, generic two-observable controllability, uniform expectation coverage, and exact qutrit holonomy."
+  }
+ },
+ "terms": {
+  "sub-riemannian-cost": {
+   "title": "Control cost and sub-Riemannian distance",
+   "text": "The cost of a control \\(A(t)\\in P\\) is \\(\\int\\|A(t)\\|_F\\,dt\\), and \\(\\ell_q\\) is the least cost of reaching the target. The paper turns it into a distance: \\(\\ell_q(\\rho_*)=\\frac{2}{q}\\inf_{k\\in\\mathrm{SU}(n)}d_P(I,e^{qL_*/2}k)\\). Here \\(d_P\\) is the length of the shortest path in \\(\\mathrm{SL}(n,\\mathbb{C})\\) that moves only in the directions of \\(P\\).",
+   "pictures": [],
+   "more": {
+    "text": "Agrachev–Barilari–Boscain (2019)",
+    "url": "https://doi.org/10.1017/9781108677325"
+   },
+   "section": {
+    "title": "From cost to distance",
+    "text": "The least cost \\(\\ell_q\\) is \\(2/q\\) times a [sub-Riemannian distance](result:thm:bracket-depth-hierarchy), the length of the shortest path that moves only in the directions of \\(P\\). To move a small amount \\(\\varepsilon\\) along a bracket of \\(r\\) such directions, a path needs length of order \\(\\varepsilon^{1/r}\\). With \\(\\varepsilon\\) of order \\(q\\) this gives the cost \\(q^{-(1-1/r)}\\). Only odd depths occur, because brackets of an odd number of Hermitian matrices are Hermitian and brackets of an even number are skew-Hermitian."
+   }
+  }
+ }
+}
